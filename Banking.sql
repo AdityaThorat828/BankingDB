@@ -12,7 +12,6 @@ describe customers;
 
 SELECT * FROM bankingdb.customers;
 
-Use BankingDB;
 create table Accounts (
 	AccountID INT,
     AccountType Varchar(20),
@@ -171,3 +170,248 @@ REFERENCES Customers(CustomerID);
    (104,'Pavan','Sonawane','Pavan@gmail.com',8667362721,'2019-09-13','2007-06-05');
   
    select * from customers;
+   
+   insert into customers 
+   values(105,'Jay','Gosavi','Jay@gmail.com',8587588395,'2013-02-03','2004-05-03');
+  
+   insert into branches
+          (BranchID,BranchName,BranchAddress,BranchPhone)
+    values
+          (1, 'Mumbai Central', 'MG Road, Mumbai, Maharashtra', '9876543210'),
+          (2, 'Pune City', 'FC Road, Pune, Maharashtra', '9876543211'),
+          (3, 'Nagpur Branch', 'Sitabuldi, Nagpur, Maharashtra', '9876543212'),
+          (4, 'Nashik Branch', 'College Road, Nashik, Maharashtra', '9876543213');
+   insert into accounts
+       (AccountID,AccountType,Balance)
+   values
+       (1001,'Savings',30303),
+       (1002,'Current',85474),
+       (1003,'Savings',57488),
+       (1004,'Current',24456);
+       
+        
+	UPDATE accounts
+SET CustomerID = 101, BranchID = 1
+WHERE AccountID = 1001;
+
+UPDATE accounts
+SET CustomerID = 102, BranchID = 2
+WHERE AccountID = 1002;
+
+UPDATE accounts
+SET CustomerID = 103, BranchID = 3
+WHERE AccountID = 1003;
+
+UPDATE accounts
+SET CustomerID = 104, BranchID = 4
+WHERE AccountID = 1004;
+    
+   
+        
+Select * from accounts;
+ 
+     INSERT INTO loans (LoanID, LoanAmount, InterestRate, StartDate, EndDate, CustomerID)
+VALUES
+(1, 500000.00, 8.50, '2026-01-15', '2031-01-15', 101),
+(2, 250000.00, 7.25, '2026-02-10', '2029-02-10', 102),
+(3, 750000.00, 9.00, '2026-03-20', '2036-03-20', 103),
+(4, 1000000.00, 8.75, '2026-04-05', '2041-04-05', 104);
+
+select * from loans;
+
+     insert into Transactions 
+	 values
+     (1,'2019-09-13',23000,'Withdrawal',1001),
+	 (2,'2024-02-03',3300,'Deposit',1002),
+     (3,'2025-06-10',45000,'Withdrawal',1003),
+     (4,'2025-03-07',2000,'Deposit',1004);
+     
+     select * from transactions; 
+     
+     UPDATE accounts 
+     SET
+        Balance = balance + 2000
+	 Where 
+        CustomerID = 102;
+        
+	UPDATE Customers
+    SET 
+        Email = 'adityathorat@gmail.com',
+        Phone = 8767838392
+	where
+        CustomerID = 101 ;
+    
+    select 
+       customerid , firstname ,lastname ,phone
+	From
+       customers;
+       
+	select 
+		 *
+	From
+        accounts
+	where
+        AccountType = 'Savings';
+     
+	select 
+		 *
+	From
+        accounts
+	where
+        Balance > '32000';
+	
+    select 
+		 *
+	From
+        accounts
+	where
+        Balance > '30000' and AccountType = 'Savings'; -- can use and / &&
+     
+      select 
+		 *
+	From
+        accounts
+	where
+        Balance > '30000' or AccountType = 'Current'; --  can use or / || 
+       
+	select 
+		 *
+	From
+        accounts
+	where
+        not AccountType = 'Savings';
+	
+    select firstname,lastname,accountcreationdate
+    from customers
+    where AccountCreationDate > '2015-07-1';
+    
+     -- Query multiple customers using IN operator (Use phone number)
+     
+	select firstname,lastname,phone
+    from customers
+    where phone IN('9747482736','8767838392','8667362721');
+    
+    select firstname,lastname,phone
+    from customers
+    where phone='9747482736'or phone='8767838392'or phone='8667362721';
+	
+    -- Between Operator
+    -- Find customers having balance between 20000 to 40000
+
+     select CustomerID, accounttype, balance
+     from accounts
+     where balance between 20000 and 40000;
+     -- The values specified in range are included in the results.
+     
+	 select CustomerID, accounttype, balance
+     from accounts
+     where balance >= 20000 and balance <= 40000;
+     
+     -- LIKE operator
+     -- Find all customers whose first name starts with letter "G"
+     
+     select * from customers 
+     where FirstName LIKE 'G%';
+     
+     select * from customers 
+     where LastName LIKE '%e';
+
+-- "  " matches exactly one character.
+-- Find all customers whose last name has exactly 6 characters;
+select * from customers
+where LastName LIKE '______';  
+
+-- ORDER BY clause 
+-- sort the accounts table according to customers balance.
+select customerID,balance
+from accounts 
+order by balance;   
+
+-- sort the branches table according to branchname. 
+select branchid, branchname
+from branches 
+order by branchname;
+
+select customerid,balance 
+from accounts
+order by balance DESC;
+
+-- Sort according to multiple columns
+-- Sort accounts table according to the accounttype and balance
+
+select accountid,accounttype, balance , customerid
+from accounts
+order by AccountType desc,Balance desc;
+-- DISTINCT clause
+-- Find distinct (unique) account types from accounts table 
+select distinct accounttype from accounts;
+ 
+-- Find distinct (unique) Transaction types and AccountID from transaction table
+select distinct transactiontype,accountID from transactions;
+
+select * from transactions 
+limit 2;
+
+select * from accounts
+limit 2;
+
+select * from customers 
+limit 3 offset 2;
+
+select * from accounts
+order by balance desc 
+limit 2;
+
+select * from accounts
+order by balance desc 
+limit 1 offset 2;
+
+select * from customers;
+
+insert into customers
+values
+(106,'om','Kapse','omk@gmail.com',NULL,'2012-08-10','2004-04-06'),
+(107,'Priyant','Shah','priyants@gmail.com',8393473289,'2011-01-01','2004-09-04'),
+(108,'Aditi','Vispute','aditiV@gmail.com',NULL,'2009-08-17','2004-09-28'),
+(109,'Shubhangi','Ahirrao','Shubh@gmail.com',NULL,'2012-03-23','2004-09-23'),
+(110,'Himanshu','Salunkhe','Hemant@gmail.com',8737373785,'2009-09-09','2004-01-10');
+
+select * from customers
+where phone is null;
+
+select * from customers
+where phone is not null;
+
+select * from accounts;
+  
+  insert into accounts
+  values
+  (1005,'Savings',57474,105,3),
+  (1006,'Current',78979,106,2),
+  (1007,'Savings',80000,107,3);
+  
+  select * from transactions;
+  
+  insert into transactions
+  values 
+  (5,'2024-03-04',57000,'Withdrawal',1005),
+  (6,'2025-01-09',45000,'Deposit',1006),
+  (7,'2025-04-11',57000,'Withdrawal',1007);
+  
+  select * from loans;
+  
+  insert into loans
+  values 
+  (5,20000,3.55,'2026-06-10','2027-04-11',105),
+  (6,400000,2.00,'2026-09-12','2028-02-04',106);
+  
+  select
+  AccountID,
+  AccountType,
+  Balance,
+  case
+      when balance >= 50000 then "High Value Customer"
+      else "low Value Customer"
+      END AS 'CustomerCategory'
+      from accounts;
+  
