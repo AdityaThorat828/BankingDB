@@ -414,4 +414,42 @@ select * from accounts;
       else "low Value Customer"
       END AS 'CustomerCategory'
       from accounts;
+      
+  
+  -- Categorize the deposits in the transactions table as per conditions given 
+  -- if above 10000(included) High amount
+  -- if 5000(included) to 10000 Medium amount
+  -- if upto 5000 low Amount
+  -- For transaction type withdrawal "Not Applicable"
+  
+  select
+  TransactionID,
+  TransactionType,
+  Amount,
+  case
+      when TransactionType = "Deposit" and amount >= 30000 then "High Amount"
+      when TransactionType = "Deposit" and Amount >= 20000 then "Medium Amount"
+      when TransactionType = "Deposit" and Amount <5000 then "low amount"
+      else "Not Applicable"
+      end as 'AmountCategory'
+      from Transactions
+      where transactiontype = "Deposit";
+      
+      select lastname , length(lastname) from customers;
+      
+      select length("NAGPUR");
+      select length("नागपूर");
+      select char_length("NAGPUR");
+      select char_length("नागपूर");
+      
+      select concat("Hero"," ","Honda") as vehiclename;
+      select customerid,concat(firstname," ",lastname) as Fullname, phone
+      from customers;
+      
+      select substring("Hello World",1,5);
+      
+      select customerid, concat(substring(firstname,1,1),".",lastname) as FullName
+      from customers;
+      
+  
   
