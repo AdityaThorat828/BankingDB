@@ -11,8 +11,7 @@ use bankingdb;
 SELECT accounttype, COUNT(*) AS noofaccounts
 FROM accounts
 WHERE accounttype = 'savings'
-AND balance > 20000
-GROUP BY accounttype;
+AND balance > 20000;
 
 -- Display customers whose Phone number is NOT NULL.
 
